@@ -28,7 +28,7 @@ public class SilverKnight implements ModInitializer {
 
     /** Weapons in this order hang on the body; the index is the bit in the payload. */
     private static Item[] hanging() {
-        return new Item[]{SWORD, Weapons.GREATSWORD, Weapons.LONGSWORD, Weapons.RAPIER, Weapons.DAGGER,
+        return new Item[]{SWORD, Weapons.GREATSWORD, Weapons.DAGGER,
                 Weapons.RIFLE, Weapons.PISTOL};
     }
 
@@ -59,7 +59,7 @@ public class SilverKnight implements ModInitializer {
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.COMBAT).register(e -> {
             e.add(SWORD);
             e.add(BELT);
-            for (Item item : new Item[]{Weapons.GREATSWORD, Weapons.LONGSWORD, Weapons.RAPIER, Weapons.DAGGER,
+            for (Item item : new Item[]{Weapons.GREATSWORD, Weapons.DAGGER,
                     Weapons.RIFLE, Weapons.PISTOL, Weapons.SWORD_BELT, Weapons.GUN_SLING, Weapons.GOLD_BULLET}) e.add(item);
         });
 

@@ -9,8 +9,6 @@ import net.minecraft.util.Rarity;
 public final class Weapons {
     // total attack damage = 1 (hand) + 4 (netherite) + number below
     public static final Item GREATSWORD = sword("greatsword", 19, -2.9f);
-    public static final Item LONGSWORD = sword("longsword", 15, -2.5f);
-    public static final Item RAPIER = sword("rapier", 10, -1.8f);
     public static final Item DAGGER = sword("dagger", 7, -1.2f);
     public static final Item RIFLE = item("rifle",
             new GunItem(new Item.Settings().maxCount(1).rarity(Rarity.EPIC), 80, 20));

@@ -18,10 +18,8 @@ import net.minecraft.util.math.RotationAxis;
 
 public class BeltFeatureRenderer
         extends FeatureRenderer<AbstractClientPlayerEntity, PlayerEntityModel<AbstractClientPlayerEntity>> {
-    private static final float GREAT_GUARD = -5.92f;
-    private static final float LONG_GUARD = -1.12f;
-    private static final float RAPIER_GUARD = -1.12f;
-    private static final float DAGGER_GUARD = 8.00f;
+    private static final float GREAT_GUARD = -2f;
+    private static final float DAGGER_GUARD = 4f;
     private final ItemRenderer items;
 
     public BeltFeatureRenderer(
@@ -69,32 +67,22 @@ public class BeltFeatureRenderer
                 hang(Weapons.GREATSWORD, 5.8f, 11, -0.6f, 7 + sway, 62 + lean * 0.6f, 0.65f, GREAT_GUARD, 90,
                         matrices, vertices, light, player);
             }
-            if (has(carried, 2)) {
-                strap(-4.9f, 11, 1.2f, matrices, vertices, light, player);
-                hang(Weapons.LONGSWORD, -4.9f, 11, 1.2f, -(3 + sway), 54 + lean, 0.55f, LONG_GUARD, 90,
-                        matrices, vertices, light, player);
-            }
-            if (has(carried, 3)) {
-                strap(-5.8f, 11, -0.6f, matrices, vertices, light, player);
-                hang(Weapons.RAPIER, -5.8f, 11, -0.6f, -(8 + sway), 38 + lean, 0.5f, RAPIER_GUARD, 90,
-                        matrices, vertices, light, player);
-            }
             // the scabbard always hangs flat against the front of the right hip
-            float scabbard = (32 - (DAGGER_GUARD)) * 0.34f;
+            float scabbard = (24 - (DAGGER_GUARD)) * 0.4f;
             float tip = -1 - Math.min(1, limbDistance) * 10; // lifts forward as the legs stride
             strap(-3.0f, 11, -2.9f, matrices, vertices, light, player);
             hang(Weapons.DAGGER_SCABBARD, -3.0f, 11, -2.9f, -(3 + sway * 0.3f), tip,
                     scabbard / 48f * 1.08f, -16f, 0, matrices, vertices, light, player);
-            if (has(carried, 4)) {
-                hang(Weapons.DAGGER, -3.0f, 11, -2.9f, -(3 + sway * 0.3f), tip, 0.34f, DAGGER_GUARD, 0,
+            if (has(carried, 2)) {
+                hang(Weapons.DAGGER, -3.0f, 11, -2.9f, -(3 + sway * 0.3f), tip, 0.4f, DAGGER_GUARD, 0,
                         matrices, vertices, light, player);
             }
         }
         if (sling) {
-            if (has(carried, 5)) { // rifle diagonally across the back, muzzle over the right shoulder
+            if (has(carried, 3)) { // rifle diagonally across the back, muzzle over the right shoulder
                 matrices.push();
                 getContextModel().body.rotate(matrices);
-                matrices.translate(0, (5f + sway * 0.03f) / 16f, 4.0f / 16f);
+                matrices.translate(0, (5f + sway * 0.03f) / 16f, 5.2f / 16f);
                 matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(180));
                 matrices.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(-48 + sway * 0.2f));
                 matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(90));
@@ -102,14 +90,14 @@ public class BeltFeatureRenderer
                 draw(new ItemStack(Weapons.RIFLE), matrices, vertices, light, player);
                 matrices.pop();
             }
-            if (has(carried, 6)) { // pistol muzzle-down in the side pocket
+            if (has(carried, 4)) { // pistol muzzle-down in the side pocket
                 matrices.push();
                 getContextModel().body.rotate(matrices);
-                matrices.translate(3.4f / 16f, 10.6f / 16f, -4.2f / 16f);
+                matrices.translate(3.4f / 16f, 10.4f / 16f, -4.6f / 16f);
                 matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(180));
                 matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(90));
                 matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(-90 + lean * 0.1f));
-                matrices.scale(0.2f, 0.2f, 0.2f);
+                matrices.scale(0.3f, 0.3f, 0.3f);
                 draw(new ItemStack(Weapons.PISTOL), matrices, vertices, light, player);
                 matrices.pop();
             }

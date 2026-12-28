@@ -29,7 +29,7 @@ public final class VillageLoot {
             if (SMITHS.contains(key)) chance = 0.30f;
             else if (HOMES.contains(key)) chance = 0.07f;
             else return;
-            for (Item item : new Item[]{Weapons.GREATSWORD, Weapons.LONGSWORD, Weapons.RAPIER, Weapons.DAGGER,
+            for (Item item : new Item[]{Weapons.GREATSWORD, Weapons.DAGGER,
                     Weapons.RIFLE, Weapons.PISTOL, Weapons.SWORD_BELT, Weapons.GUN_SLING}) {
                 table.pool(LootPool.builder()
                         .conditionally(RandomChanceLootCondition.builder(chance))
