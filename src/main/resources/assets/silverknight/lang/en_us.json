@@ -1,4 +1,16 @@
 {
  "item.silverknight.silver_sword": "Silver Sword",
- "item.silverknight.silver_belt": "Silver Belt"
+ "item.silverknight.silver_belt": "Silver Belt",
+ "item.silverknight.greatsword": "Sanctum Greatsword",
+ "item.silverknight.longsword": "Vesper Longsword",
+ "item.silverknight.rapier": "Ribbon Rapier",
+ "item.silverknight.dagger": "Reliquary Dagger",
+ "item.silverknight.rifle": "Requiem Rifle",
+ "item.silverknight.pistol": "Rosary Pistol",
+ "item.silverknight.sword_belt": "Cross Sword Belt",
+ "item.silverknight.gun_sling": "Cross Gun Sling",
+ "item.silverknight.gold_bullet": "Gold Bullet",
+ "item.silverknight.greatsword_sheath": "Greatsword Sheath",
+ "item.silverknight.dagger_scabbard": "Dagger Scabbard",
+ "entity.silverknight.gold_bullet": "Gold Bullet"
 }

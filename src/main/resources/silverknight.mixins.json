@@ -1,0 +1,1 @@
+{"required": true, "package": "com.silverknight.mixin", "compatibilityLevel": "JAVA_21", "client": ["PlayerModelMixin", "HeldItemMixin", "ScopeMixin"], "injectors": {"defaultRequire": 1}}

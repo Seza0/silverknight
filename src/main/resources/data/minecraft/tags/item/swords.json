@@ -1,6 +1,1 @@
-{
- "replace": false,
- "values": [
-  "silverknight:silver_sword"
- ]
-}
+{"replace": false, "values": ["silverknight:silver_sword", "silverknight:greatsword", "silverknight:longsword", "silverknight:rapier", "silverknight:dagger"]}
