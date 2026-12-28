@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "silverknight",
+  "version": "1.0.0",
+  "name": "Silver Knight",
+  "description": "An ornate silver sword and a sword belt it hangs from.",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.silverknight.SilverKnight"],
+    "client": ["com.silverknight.client.SilverKnightClient"]
+  },
+  "depends": { "fabricloader": ">=0.16.0", "minecraft": "1.21.1", "java": ">=21", "fabric-api": "*", "trinkets": ">=3.10.0" }
+}
