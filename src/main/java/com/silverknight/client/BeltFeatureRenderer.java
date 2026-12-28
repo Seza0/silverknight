@@ -56,34 +56,37 @@ public class BeltFeatureRenderer
 
         // Every weapon has its own place so that blades cannot cross:
         // x (left +), y, z (back +), outward angle, backward angle. Weapons on one side swing together.
+        // Every weapon hangs from its own strap, close against the belt:
+        // x (left +), y, z (back +), outward angle, backward angle. Weapons on one side swing together.
         if ((belt || silverBelt) && has(carried, 0)) {
-            hang(SilverKnight.SWORD, 5.3f, 11, 1.0f, 4 + sway, 48 + lean, 0.65f, -2f, matrices, vertices, light, player);
+            strap(4.9f, 11, 1.2f, matrices, vertices, light, player);
+            hang(SilverKnight.SWORD, 4.9f, 11, 1.2f, 3 + sway, 46 + lean, 0.65f, -2f, 90,
+                    matrices, vertices, light, player);
         }
         if (belt) {
-            if ((carried & SilverKnight.GREATSWORD_OWNED) != 0) {
-                // sheath length matches the blade
-                float blade = (32 - (GREAT_GUARD)) * 0.65f;
-                hang(Weapons.GREATSWORD_SHEATH, 7.6f, 10.5f, 0.6f, 13 + sway, 66 + lean * 0.6f,
-                        blade / 48f * 1.04f, -16f, matrices, vertices, light, player);
-            }
             if (has(carried, 1)) {
-                hang(Weapons.GREATSWORD, 7.6f, 10.5f, 0.6f, 13 + sway, 66 + lean * 0.6f, 0.65f, GREAT_GUARD,
+                strap(5.8f, 11, -0.6f, matrices, vertices, light, player);
+                hang(Weapons.GREATSWORD, 5.8f, 11, -0.6f, 7 + sway, 62 + lean * 0.6f, 0.65f, GREAT_GUARD, 90,
                         matrices, vertices, light, player);
             }
             if (has(carried, 2)) {
-                hang(Weapons.LONGSWORD, -5.4f, 11, 0.8f, -(5 + sway), 58 + lean, 0.55f, LONG_GUARD,
+                strap(-4.9f, 11, 1.2f, matrices, vertices, light, player);
+                hang(Weapons.LONGSWORD, -4.9f, 11, 1.2f, -(3 + sway), 54 + lean, 0.55f, LONG_GUARD, 90,
                         matrices, vertices, light, player);
             }
             if (has(carried, 3)) {
-                hang(Weapons.RAPIER, -7.6f, 10.5f, 0, -(14 + sway), 40 + lean, 0.5f, RAPIER_GUARD,
+                strap(-5.8f, 11, -0.6f, matrices, vertices, light, player);
+                hang(Weapons.RAPIER, -5.8f, 11, -0.6f, -(8 + sway), 38 + lean, 0.5f, RAPIER_GUARD, 90,
                         matrices, vertices, light, player);
             }
-            // the scabbard always hangs; the dagger is in it while not held
+            // the scabbard always hangs flat against the front of the right hip
             float scabbard = (32 - (DAGGER_GUARD)) * 0.34f;
-            hang(Weapons.DAGGER_SCABBARD, -3.0f, 10.8f, -3.3f, -(7 + sway), -6 + lean * 0.25f,
-                    scabbard / 48f * 1.08f, -16f, matrices, vertices, light, player);
+            float tip = -1 - Math.min(1, limbDistance) * 10; // lifts forward as the legs stride
+            strap(-3.0f, 11, -2.9f, matrices, vertices, light, player);
+            hang(Weapons.DAGGER_SCABBARD, -3.0f, 11, -2.9f, -(3 + sway * 0.3f), tip,
+                    scabbard / 48f * 1.08f, -16f, 0, matrices, vertices, light, player);
             if (has(carried, 4)) {
-                hang(Weapons.DAGGER, -3.0f, 10.8f, -3.3f, -(7 + sway), -6 + lean * 0.25f, 0.34f, DAGGER_GUARD,
+                hang(Weapons.DAGGER, -3.0f, 11, -2.9f, -(3 + sway * 0.3f), tip, 0.34f, DAGGER_GUARD, 0,
                         matrices, vertices, light, player);
             }
         }
@@ -129,8 +132,28 @@ public class BeltFeatureRenderer
         matrices.pop();
     }
 
+    /** A leather loop from the belt down to the weapon, so nothing floats. */
+    private void strap(float x, float y, float z, MatrixStack matrices, VertexConsumerProvider vertices,
+                       int light, AbstractClientPlayerEntity player) {
+        matrices.push();
+        getContextModel().body.rotate(matrices);
+        matrices.translate(x / 16f, y / 16f, z / 16f);
+        matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(180));
+        draw(new ItemStack(Weapons.BELT_FROG), matrices, vertices, light, player);
+        matrices.pop();
+
+        float reach = Math.abs(x) - 4.5f; // how far it sits outside the belt
+        if (reach <= 0) return;
+        matrices.push();
+        getContextModel().body.rotate(matrices);
+        matrices.translate(Math.signum(x) * (4.5f + reach / 2) / 16f, (y - 1) / 16f, z / 16f);
+        matrices.scale((reach + 0.4f) / 16f, 1, 1);
+        draw(new ItemStack(Weapons.BELT_LINK), matrices, vertices, light, player);
+        matrices.pop();
+    }
+
     private void hang(Item item, float x, float y, float z, float out, float back, float scale, float pivotY,
-                      MatrixStack matrices, VertexConsumerProvider vertices, int light,
+                      float faceYaw, MatrixStack matrices, VertexConsumerProvider vertices, int light,
                       AbstractClientPlayerEntity player) {
         matrices.push();
         getContextModel().body.rotate(matrices);
@@ -139,7 +162,7 @@ public class BeltFeatureRenderer
         matrices.multiply(RotationAxis.POSITIVE_X.rotation(-getContextModel().body.pitch));
         matrices.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(-out));
         matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(back));
-        matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(90));
+        matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(faceYaw));
         matrices.scale(scale, scale, scale);
         matrices.translate(0, -(pivotY - 8f) / 16f, 0);
         draw(new ItemStack(item), matrices, vertices, light, player);

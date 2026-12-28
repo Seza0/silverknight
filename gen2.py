@@ -230,3 +230,7 @@ for n in ('greatsword','longsword','rapier','dagger','dagger_scabbard','greatswo
 for n,pos,size,yaw in (('rifle',(0,810),(850,340),math.pi/2-.25),('pistol',(860,810),(600,340),math.pi/2-.3),('sword_belt',(0,1150),(600,350),.5),('gun_sling',(620,1150),(500,350),.5)):
     im,c=render(n,*size,yaw,0,.25 if 'l' in n[-2:] else .1);sheet.paste(im,pos);print(n,c)
 sheet.save('art/preview.png')
+# straps that tie each hanging weapon to the belt
+model('belt_frog',[box((7.3,6,7.5),(8.7,9.8,8.5),DARK),box((7,7.4,7.3),(9,8.4,8.7),DARK2),
+  box((7.1,7.7,7.2),(8.9,8.1,8.8),GOLD),box((7.7,9,8.5),(8.3,9.6,8.75),LGOLD),box((7.7,9,7.25),(8.3,9.6,7.5),LGOLD)],{})
+model('belt_link',[box((0,7.4,7.5),(16,8.6,8.5),DARK),box((0,7.9,7.4),(16,8.1,8.6),DARK2)],{})

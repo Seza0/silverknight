@@ -10,7 +10,10 @@
  "item.silverknight.sword_belt": "Cross Sword Belt",
  "item.silverknight.gun_sling": "Cross Gun Sling",
  "item.silverknight.gold_bullet": "Gold Bullet",
- "item.silverknight.greatsword_sheath": "Greatsword Sheath",
  "item.silverknight.dagger_scabbard": "Dagger Scabbard",
- "entity.silverknight.gold_bullet": "Gold Bullet"
+ "gui.silverknight.belt": "Belt slot",
+ "gui.silverknight.sling": "Gun sling slot",
+ "message.silverknight.no_ammo": "Out of Gold Bullets",
+ "item.silverknight.belt_frog": "Belt Strap",
+ "item.silverknight.belt_link": "Belt Link"
 }

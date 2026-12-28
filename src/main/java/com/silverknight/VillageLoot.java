@@ -7,6 +7,8 @@ import net.minecraft.loot.LootTable;
 import net.minecraft.loot.LootTables;
 import net.minecraft.loot.condition.RandomChanceLootCondition;
 import net.minecraft.loot.entry.ItemEntry;
+import net.minecraft.loot.function.SetCountLootFunction;
+import net.minecraft.loot.provider.number.UniformLootNumberProvider;
 import net.minecraft.registry.RegistryKey;
 import java.util.Set;
 
@@ -33,6 +35,10 @@ public final class VillageLoot {
                         .conditionally(RandomChanceLootCondition.builder(chance))
                         .with(ItemEntry.builder(item)));
             }
+            table.pool(LootPool.builder()
+                    .conditionally(RandomChanceLootCondition.builder(0.4f))
+                    .with(ItemEntry.builder(Weapons.GOLD_BULLET)
+                            .apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(8, 32)))));
         });
     }
 

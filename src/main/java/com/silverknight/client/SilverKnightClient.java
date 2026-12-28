@@ -2,9 +2,6 @@ package com.silverknight.client;
 
 import com.silverknight.CarryPayload;
 import com.silverknight.ShotPayload;
-import com.silverknight.Weapons;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
-import net.minecraft.client.render.entity.FlyingItemEntityRenderer;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
@@ -25,8 +22,7 @@ public class SilverKnightClient implements ClientModInitializer {
                 (payload, context) -> CARRIED.put(payload.entityId(), payload.mask()));
         ClientPlayNetworking.registerGlobalReceiver(ShotPayload.ID,
                 (payload, context) -> GunPose.of(payload.entityId()).fire());
-        EntityRendererRegistry.register(Weapons.BULLET_ENTITY,
-                ctx -> new FlyingItemEntityRenderer<>(ctx, 0.6f, true));
+        GearButtons.register();
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (client.world == null || client.isPaused()) return;

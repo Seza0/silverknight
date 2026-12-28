@@ -32,8 +32,6 @@ public class SilverKnight implements ModInitializer {
                 Weapons.RIFLE, Weapons.PISTOL};
     }
 
-    public static final int GREATSWORD_OWNED = 1 << 7;
-
     private static int mask(ServerPlayerEntity p) {
         int mask = 0;
         Item[] items = hanging();
@@ -44,7 +42,6 @@ public class SilverKnight implements ModInitializer {
             }
             boolean held = p.getMainHandStack().isOf(items[i]) || p.getOffHandStack().isOf(items[i]);
             if (stored && !held) mask |= 1 << i;
-            if (items[i] == Weapons.GREATSWORD && (stored || held)) mask |= GREATSWORD_OWNED;
         }
         return mask;
     }
@@ -53,6 +50,9 @@ public class SilverKnight implements ModInitializer {
     public void onInitialize() {
         Weapons.init();
         VillageLoot.init();
+        PayloadTypeRegistry.playC2S().register(GearPayload.ID, GearPayload.CODEC);
+        ServerPlayNetworking.registerGlobalReceiver(GearPayload.ID,
+                (payload, context) -> GearBoxes.click(context.player(), payload.box()));
         PayloadTypeRegistry.playS2C().register(CarryPayload.ID, CarryPayload.CODEC);
         PayloadTypeRegistry.playS2C().register(ShotPayload.ID, ShotPayload.CODEC);
 
@@ -60,7 +60,7 @@ public class SilverKnight implements ModInitializer {
             e.add(SWORD);
             e.add(BELT);
             for (Item item : new Item[]{Weapons.GREATSWORD, Weapons.LONGSWORD, Weapons.RAPIER, Weapons.DAGGER,
-                    Weapons.RIFLE, Weapons.PISTOL, Weapons.SWORD_BELT, Weapons.GUN_SLING}) e.add(item);
+                    Weapons.RIFLE, Weapons.PISTOL, Weapons.SWORD_BELT, Weapons.GUN_SLING, Weapons.GOLD_BULLET}) e.add(item);
         });
 
         ServerTickEvents.END_SERVER_TICK.register(server -> {

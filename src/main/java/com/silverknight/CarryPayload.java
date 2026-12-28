@@ -6,7 +6,7 @@ import net.minecraft.network.codec.PacketCodecs;
 import net.minecraft.network.packet.CustomPayload;
 import net.minecraft.util.Identifier;
 
-/** Which weapons hang on a player: bit n = the hanging list in SilverKnight, plus GREATSWORD_OWNED. */
+/** Which weapons hang on a player: bit n = the hanging list in SilverKnight. */
 public record CarryPayload(int entityId, int mask) implements CustomPayload {
     public static final CustomPayload.Id<CarryPayload> ID =
             new CustomPayload.Id<>(Identifier.of(SilverKnight.ID, "carry"));
